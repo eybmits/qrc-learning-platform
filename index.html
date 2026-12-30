@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QRC Lab — Interactive Quantum Reservoir Computing</title>
+  <meta name="description" content="An interactive, modern technical book and physics lab for learning Quantum Reservoir Computing, from qubit dynamics to physical hardware and measurement readouts." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1120'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Cellipse cx='32' cy='32' rx='20' ry='7.5' fill='none' stroke='%2338bdf8' stroke-opacity='.55' stroke-width='2'/%3E%3Cline x1='32' y1='32' x2='44' y2='18' stroke='%23f8fafc' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='18' r='3.8' fill='%2322d3ee'/%3E%3Ccircle cx='32' cy='32' r='2.5' fill='%23f8fafc'/%3E%3C/svg%3E" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('qrc-lab-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/layout.css" />
+  <link rel="stylesheet" href="./styles/components.css" />
+</head>
+<body>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
+  <div id="app" class="app-shell">
+    <noscript>
+      <div style="max-width: 680px; margin: 4rem auto; padding: 2rem; font-family: system-ui, sans-serif;">
+        <h1>QRC Lab — Quantum Reservoir Computing</h1>
+        <p>Please enable JavaScript to run the interactive quantum simulators, spaced-repetition flashcards, and mathematical renderer.</p>
+      </div>
+    </noscript>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

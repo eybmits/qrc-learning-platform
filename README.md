@@ -1,60 +1,22 @@
-# QRC Learning Platform
+# Quantum Reservoir Computing — Interactive Book
 
-Interactive website for learning Quantum Reservoir Computing from fundamentals to implementation, with embedded flashcards and a dedicated spaced-repetition review hub.
+A calm, modern, visual-first interactive technical book for learning **Quantum Reservoir Computing**, built with zero build dependencies so it deploys straight to GitHub Pages.
 
-Live site:
-- `https://eybmits.github.io/qrc-learning-platform/`
+## Highlights
+- **Calm, uncluttered editorial design**: Airy light paper aesthetic (plus optional dark mode), generous whitespace, clean single-column reading flow, and a zero-overlap slide-over Contents drawer.
+- **Short, approachable chapters**: Scannable 2–3 sentence paragraphs with expandable `"Show math"` disclosures so beginners never feel overwhelmed by walls of text or formulas.
+- **Six smooth interactive animations**:
+  - **Home**: Interactive 5-qubit quantum pond — click anywhere to ripple pulses and toggle Reset vs. Reuse.
+  - **Part 1**: Animated 3D Bloch sphere with smooth gate transitions (`H`, `X`, `Z`) and live dephasing.
+  - **Part 2**: Live animated 3-qubit QRC (Reuse) vs. QELM (Reset) forecast comparison.
+  - **Part 3**: Animated twin-trajectory Edge-of-Chaos viewer + Hilbert scaling slider.
+  - **Part 4**: Live excitation pulses traveling across Superconducting, Rydberg, Photonic Loop, and Trapped-Ion hardware.
+  - **Part 5**: Live shot-rain accumulation converging onto the expectation curve + Weak vs. Strong collapse toggle.
+- **70 integrated spaced-repetition flashcards**: Inline quick checks in every chapter synced with the calm Review view (`#/review`).
 
-## Features
-- Five-part QRC learning path across long-form essays
-- In-essay review cards that unlock knowledge progressively
-- Review Hub with Anki-style scheduling logic
-- Page-specific metadata, social previews, sitemap, robots, and structured data
-- Generated app manifest, icons, and custom 404 page
-- Modern animated hero background tuned for readability and stability
-
-## Project Docs
-- Full technical documentation: `docs/PROJECT_DOCUMENTATION.md`
-
-## Development
-Install dependencies:
-
+## Preview & Deploy
+Run locally:
 ```bash
-npm ci
+python3 -m http.server 4173
 ```
-
-Run development server:
-
-```bash
-npm run dev
-```
-
-Create production static export:
-
-```bash
-npm run build
-```
-
-## Deployment
-Deployment runs automatically via GitHub Actions on push to `main`:
-- Workflow: `.github/workflows/deploy-pages.yml`
-- Output directory: `out/`
-- Hosting: GitHub Pages
-
-## Public Routes
-- `/` Home
-- `/quantum-primer`
-- `/qrc`
-- `/echo-state`
-- `/physical-reservoirs`
-- `/measurement`
-- `/review`
-
-Generated metadata and platform routes:
-- `/robots.txt`
-- `/sitemap.xml`
-- `/manifest.webmanifest`
-- `/opengraph-image`
-- `/twitter-image`
-- `/icon`
-- `/apple-icon`
+To deploy to GitHub Pages, copy this directory into your `qrc-learning-platform` repository and push—no build step required (`.nojekyll` and relative paths are already configured).

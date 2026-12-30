@@ -1,0 +1,505 @@
+/* ==========================================================================
+   QRC — Minimal Interactive Animations, Expandable Math & Calm Review Cards
+   ========================================================================== */
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.48rem;
+  height: 42px;
+  padding: 0 1.3rem;
+  border-radius: var(--radius-full);
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: all 160ms var(--ease);
+  white-space: nowrap;
+}
+.btn-sm {
+  height: 34px;
+  padding: 0 0.95rem;
+  font-size: 0.82rem;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 3px 12px rgba(37, 99, 166, 0.24);
+}
+.btn-primary:hover {
+  background: var(--accent-hover);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-default);
+}
+.btn-secondary:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+}
+.btn-ghost:hover {
+  background: var(--accent-soft);
+  color: var(--text-primary);
+}
+
+.chip {
+  height: 30px;
+  padding: 0 0.82rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.79rem;
+  font-weight: 600;
+  transition: all 140ms ease;
+  white-space: nowrap;
+}
+.chip:hover {
+  border-color: var(--accent-border);
+  color: var(--text-primary);
+}
+.chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Interactive Animation Stage (Clean, Light, Visual-First)
+   ========================================================================== */
+
+.anim-card {
+  margin: 1.9rem -0.75rem 2.2rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.anim-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.anim-title {
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 650;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+}
+
+.anim-controls-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.anim-canvas-wrap {
+  background: var(--canvas-bg);
+  position: relative;
+}
+.anim-canvas-wrap canvas {
+  width: 100%;
+  display: block;
+}
+
+.anim-controls-footer {
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.slider-inline-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.9rem 1.4rem;
+}
+
+.slider-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.slider-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-weight: 550;
+  color: var(--text-secondary);
+}
+.slider-val {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 650;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: var(--radius-full);
+  background: var(--border-subtle);
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2.5px solid var(--bg-surface);
+  box-shadow: 0 1px 5px rgba(19, 42, 66, 0.28);
+  cursor: pointer;
+}
+
+.anim-note {
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin: 0;
+}
+.anim-note strong {
+  color: var(--text-primary);
+}
+
+.anim-mini-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.15rem;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+.anim-mini-stats strong {
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Expandable "Show Math / Go Deeper" & Calm Callouts
+   ========================================================================== */
+
+.deeper-box {
+  margin: 1.3rem 0 1.6rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+.deeper-box summary {
+  padding: 0.78rem 1.05rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+.deeper-box summary::-webkit-details-marker {
+  display: none;
+}
+.deeper-box summary::after {
+  content: "+";
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.deeper-box[open] summary::after {
+  content: "−";
+}
+.deeper-box[open] summary {
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-subtle);
+}
+.deeper-body {
+  padding: 1rem 1.15rem;
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--text-secondary);
+}
+.deeper-body p {
+  font-family: var(--font-sans) !important;
+  font-size: 0.92rem !important;
+  line-height: 1.65 !important;
+  color: var(--text-secondary) !important;
+  margin: 0 0 0.75rem !important;
+}
+.deeper-body p:last-child {
+  margin-bottom: 0 !important;
+}
+
+.eq-card {
+  margin: 1.35rem 0;
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  text-align: center;
+  overflow-x: auto;
+}
+.eq-caption {
+  margin-top: 0.55rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.tip-strip {
+  margin: 1.5rem 0;
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+}
+.tip-strip strong {
+  color: var(--text-primary);
+}
+
+/* Clean Minimal Comparison Table */
+.table-wrap {
+  margin: 1.6rem 0;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  overflow-x: auto;
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  text-align: left;
+}
+.data-table th {
+  padding: 0.72rem 0.95rem;
+  background: var(--bg-subtle);
+  font-size: 0.76rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.data-table td {
+  padding: 0.72rem 0.95rem;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+.data-table td:first-child {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Publication-Grade Math Typesetting
+   ========================================================================== */
+
+.math-inline, .math-display {
+  font-family: var(--font-math);
+  font-style: normal;
+  color: var(--text-primary);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.math-inline {
+  font-size: 1.03em;
+}
+.math-display {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.05em;
+  font-size: 1.15em;
+}
+.m-var { font-style: italic; }
+.m-up, .m-op, .m-num, .m-text { font-style: normal; }
+.m-op { margin: 0 0.1em; }
+.m-bin { margin: 0 0.2em; }
+.m-rel { margin: 0 0.26em; }
+.m-bb, .m-bold { font-weight: 700; }
+.m-cal { font-style: italic; font-family: "Snell Roundhand", var(--font-serif); font-weight: 600; padding-right: 0.06em; }
+.m-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 0.15em; font-size: 0.88em; line-height: 1.15; }
+.m-frac-num { padding: 0 0.2em 0.12em; border-bottom: 1.2px solid currentColor; text-align: center; }
+.m-frac-den { padding: 0.12em 0.2em 0; text-align: center; }
+.m-sup, .m-sub { font-size: 0.72em; line-height: 0; position: relative; }
+.m-sup { vertical-align: super; top: -0.18em; }
+.m-sub { vertical-align: sub; bottom: -0.1em; }
+.m-subsup { display: inline-flex; flex-direction: column; vertical-align: middle; margin-left: 0.04em; font-size: 0.68em; line-height: 1.05; text-align: left; }
+.m-bigop-wrap { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 0.18em; line-height: 1; }
+.m-bigop-sym { font-size: 1.4em; line-height: 1; }
+.m-bigop-lim { font-size: 0.64em; line-height: 1.1; }
+.m-accent { position: relative; display: inline-block; }
+.m-accent-mark { position: absolute; top: -0.42em; left: 50%; transform: translateX(-50%); font-size: 0.76em; font-style: normal; pointer-events: none; }
+.m-sqrt { display: inline-flex; align-items: baseline; margin: 0 0.1em; }
+.m-sqrt-rad { font-size: 1.1em; line-height: 1; margin-right: -0.04em; }
+.m-sqrt-body { border-top: 1.2px solid currentColor; padding: 0.06em 0.14em 0; }
+.m-matrix-wrap { display: inline-flex; align-items: stretch; vertical-align: middle; margin: 0 0.16em; }
+.m-delim { display: inline-flex; width: 0.4em; border-top: 1.3px solid currentColor; border-bottom: 1.3px solid currentColor; }
+.m-delim.left { border-left: 1.5px solid currentColor; border-radius: 5px 0 0 5px; margin-right: 0.2em; }
+.m-delim.right { border-right: 1.5px solid currentColor; border-radius: 0 5px 5px 0; margin-left: 0.2em; }
+.m-delim.square.left, .m-delim.square.right { border-radius: 0; }
+.m-matrix { display: inline-grid; gap: 0.22em 0.65em; padding: 0.12em 0.08em; text-align: center; font-size: 0.92em; }
+
+/* ==========================================================================
+   Calm Inline Review Cards & Review Page
+   ========================================================================== */
+
+.review-card-box {
+  margin: 2.2rem 0;
+  padding: 1.5rem 1.65rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-soft);
+}
+
+.review-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.95rem;
+}
+
+.review-label {
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.review-dots {
+  display: flex;
+  gap: 0.35rem;
+}
+.review-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: var(--border-default);
+  transition: transform 140ms ease, background-color 140ms ease;
+}
+.review-dot.current {
+  background: var(--accent);
+  transform: scale(1.25);
+}
+.review-dot.done {
+  background: var(--teal);
+}
+
+.review-q {
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+  line-height: 1.48;
+  color: var(--text-primary);
+  margin-bottom: 1.15rem;
+}
+
+.review-ans {
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  margin-bottom: 1rem;
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: var(--text-primary);
+}
+.review-exp {
+  margin-top: 0.65rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed var(--border-default);
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.rate-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.rate-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.52rem 0.4rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.83rem;
+  font-weight: 600;
+  transition: all 140ms ease;
+}
+.rate-btn small {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.rate-btn.again:hover { border-color: var(--rose); background: var(--rose-soft); color: var(--rose); }
+.rate-btn.hard:hover { border-color: var(--amber); background: var(--amber-soft); color: var(--amber); }
+.rate-btn.good:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.rate-btn.easy:hover { border-color: var(--teal); background: var(--teal-soft); color: var(--teal); }
+
+/* Simple Review Page List */
+.deck-item {
+  padding: 0.95rem 1.15rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 0.6rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+@media (max-width: 680px) {
+  .anim-card {
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .rate-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

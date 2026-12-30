@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Redirecting — Quantum Reservoir Computing</title>
+  <script>
+    (function () {
+      var path = window.location.pathname;
+      var known = ['quantum-primer', 'qrc', 'echo-state', 'physical-reservoirs', 'measurement', 'review'];
+      var matched = '';
+      var base = path;
+      for (var i = 0; i < known.length; i++) {
+        var token = '/' + known[i];
+        var idx = path.indexOf(token);
+        if (idx !== -1) {
+          base = path.slice(0, idx + 1);
+          matched = known[i];
+          break;
+        }
+      }
+      if (!matched) {
+        base = path.indexOf('/qrc-learning-platform/') !== -1 ? '/qrc-learning-platform/' : '/';
+      }
+      window.location.replace(base + '#/' + matched);
+    })();
+  </script>
+</head>
+<body>
+  <p>Redirecting to <a href="./">Quantum Reservoir Computing</a>…</p>
+</body>
+</html>
