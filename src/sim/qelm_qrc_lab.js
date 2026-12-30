@@ -1,7 +1,7 @@
 /**
- * Part 2 — Animated "Reset vs. Reuse" Quantum Reservoir Story
- * Sweeps a live animated playhead over a real 3-qubit Fujii-Nakajima simulation
- * so readers literally WATCH QELM (Reset) lose track while QRC (Reuse) locks on.
+ * Fig. 2 — Archival Print 3-Qubit Reset vs. Reuse Live Figure
+ * Real Fujii-Nakajima 3-qubit density-matrix evolution with segmented controls
+ * and hairline underline task tabs.
  */
 
 import {
@@ -13,42 +13,41 @@ import {
 
 export function mountQelmQrcLab(container) {
   let taskId = 'delayed-memory';
-  let mode = 'qrc'; // qrc | qelm | both
+  let mode = 'qrc';
   let data = null;
   let cursor = 0;
   let rafId = null;
 
   container.innerHTML = `
-    <div class="anim-card">
-      <div class="anim-header">
-        <span class="anim-title">
-          <span class="pulse-dot"></span>
-          <span>Live 3-Qubit Animation: Reset vs. Reuse</span>
-        </span>
-        <div class="anim-controls-bar">
-          <button class="chip active" data-m="qrc">QRC (Reuse)</button>
-          <button class="chip" data-m="qelm">QELM (Reset)</button>
-          <button class="chip" data-m="both">Compare Both</button>
-        </div>
-      </div>
-
-      <div class="anim-canvas-wrap">
-        <canvas id="p2-canvas" style="height:265px" aria-label="Animated 3-qubit QRC versus QELM prediction wave"></canvas>
-      </div>
-
-      <div class="anim-controls-footer">
-        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.65rem">
-          <div class="anim-controls-bar">
-            <button class="chip active" data-t="delayed-memory">Memory u(t−2)</button>
-            <button class="chip" data-t="temporal-parity">Temporal Product</button>
-            <button class="chip" data-t="mackey-glass">Chaotic Wave</button>
-            <button class="chip" data-t="static-nonlinear">Static (No Memory)</button>
+    <figure class="fig-stage">
+      <div class="fig-bar">
+        <span class="fig-title"><span class="fig-num">Fig. 2</span>Three-qubit simulation: reset vs. reuse</span>
+        <div class="fig-controls">
+          <div class="seg-tabs" role="group" aria-label="Comparison mode">
+            <button class="seg-btn active" data-m="qrc">QRC (Reuse)</button>
+            <button class="seg-btn" data-m="qelm">QELM (Reset)</button>
+            <button class="seg-btn" data-m="both">Compare both</button>
           </div>
-          <div class="anim-mini-stats" id="p2-stats"></div>
         </div>
-        <p class="anim-note" id="p2-note"></p>
       </div>
-    </div>
+
+      <div class="fig-canvas-wrap">
+        <canvas id="p2-canvas" style="height:260px" aria-label="Animated three-qubit QRC versus QELM prediction trace"></canvas>
+      </div>
+
+      <div class="fig-footer">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+          <div class="tab-line">
+            <button class="tab-item active" data-t="delayed-memory">Memory u(t−2)</button>
+            <button class="tab-item" data-t="temporal-parity">Temporal product</button>
+            <button class="tab-item" data-t="mackey-glass">Chaotic wave</button>
+            <button class="tab-item" data-t="static-nonlinear">Static (no memory)</button>
+          </div>
+          <div class="fig-readouts" id="p2-stats"></div>
+        </div>
+        <p class="fig-caption" id="p2-note"></p>
+      </div>
+    </figure>
   `;
 
   const canvas = container.querySelector('#p2-canvas');
@@ -71,17 +70,17 @@ export function mountQelmQrcLab(container) {
       qelmPred: fe.preds.slice(trainEnd, T),
       qrcObs: qrc.features.slice(trainEnd, T),
       qelmObs: qelm.features.slice(trainEnd, T),
-      mq, me, needsMemory: task.needsMemory,
+      mq, me,
     };
     cursor = 0;
 
     statsEl.innerHTML = `
-      <span>QRC accuracy: <strong style="color:var(--teal)">${Math.max(0, Math.round(mq.r2 * 100))}%</strong></span>
-      <span>QELM accuracy: <strong style="color:var(--rose)">${Math.max(0, Math.round(me.r2 * 100))}%</strong></span>
+      <span>QRC R²: <strong style="color:var(--pine)">${Math.max(0, Math.round(mq.r2 * 100))}%</strong></span>
+      <span>QELM R²: <strong style="color:var(--crimson)">${Math.max(0, Math.round(me.r2 * 100))}%</strong></span>
     `;
     noteEl.innerHTML = task.needsMemory
-      ? 'Watch the three qubits on the left: when <strong>QRC reuses state</strong>, past ripples stay alive across qubits so the teal readout hugs the dashed target. Switch to <strong>QELM (Reset)</strong> and the memory vanishes every step.'
-      : 'On a <strong>static task</strong> with no memory needed, QELM matches QRC—showing why time-dependence is the dividing line.';
+      ? 'When <strong>QRC reuses state</strong>, past ripples persist across the three coupled qubits so the green readout tracks the dashed target. Under <strong>QELM (Reset)</strong>, history vanishes at every step.'
+      : 'On a <strong>static task</strong> with no memory required, QELM matches QRC—showing why time dependence separates the two models.';
   }
 
   function draw() {
@@ -89,63 +88,51 @@ export function mountQelmQrcLab(container) {
     cursor = (cursor + 0.18) % data.y.length;
     const idx = Math.floor(cursor);
 
-    const { ctx, w, h } = setupHiDPICanvas(canvas, 265);
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const { ctx, w, h } = setupHiDPICanvas(canvas, 260);
     ctx.clearRect(0, 0, w, h);
 
-    const teal = isDark ? '#2dd4bf' : '#0d9488';
-    const rose = isDark ? '#fb7185' : '#e11d48';
-    const sky = isDark ? '#38bdf8' : '#0284c7';
-    const targetCol = isDark ? 'rgba(232,240,248,0.5)' : 'rgba(19,42,66,0.42)';
+    const pine = '#127261';
+    const crimson = '#a82020';
+    const cobalt = '#2546ba';
 
-    // Left mini 3-qubit triangle pulsing with live state
-    const leftW = Math.min(185, w * 0.27);
+    // Left: 3-qubit triangle
+    const leftW = Math.min(180, w * 0.27);
     const cx = leftW * 0.52;
     const cy = h * 0.53;
     const tri = [
-      { x: cx - 36, y: cy },
+      { x: cx - 34, y: cy },
       { x: cx + 28, y: cy - 42 },
       { x: cx + 28, y: cy + 42 },
     ];
     const obsRow = mode === 'qelm' ? data.qelmObs[idx] : data.qrcObs[idx];
     const zVals = [obsRow[0] || 0, obsRow[1] || 0, obsRow[2] || 0];
 
-    ctx.font = '600 10px Inter, sans-serif';
-    ctx.fillStyle = isDark ? '#9fb4ca' : '#6c849c';
+    ctx.font = '500 10px Inter, sans-serif';
+    ctx.fillStyle = '#686761';
     ctx.fillText(mode === 'qelm' ? '3 QUBITS (RESET)' : '3 QUBITS (REUSE)', 16, 22);
 
-    // Triangle edges
     [[0, 1], [0, 2], [1, 2]].forEach(([a, b]) => {
-      ctx.strokeStyle = mode === 'qelm'
-        ? (isDark ? 'rgba(251,113,133,0.22)' : 'rgba(225,29,72,0.2)')
-        : (isDark ? 'rgba(45,212,191,0.45)' : 'rgba(13,148,136,0.42)');
-      ctx.lineWidth = mode === 'qelm' ? 1.2 : 2.1;
+      ctx.strokeStyle = mode === 'qelm' ? 'rgba(168, 32, 32, 0.24)' : 'rgba(18, 114, 97, 0.45)';
+      ctx.lineWidth = mode === 'qelm' ? 1 : 1.7;
       ctx.beginPath(); ctx.moveTo(tri[a].x, tri[a].y); ctx.lineTo(tri[b].x, tri[b].y); ctx.stroke();
     });
 
     tri.forEach((pt, k) => {
-      const glowR = 20 + Math.abs(zVals[k]) * 12;
-      const g = ctx.createRadialGradient(pt.x, pt.y, 2, pt.x, pt.y, glowR);
-      g.addColorStop(0, mode === 'qelm' ? 'rgba(225,29,72,0.22)' : 'rgba(13,148,136,0.28)');
-      g.addColorStop(1, 'transparent');
-      ctx.fillStyle = g;
-      ctx.beginPath(); ctx.arc(pt.x, pt.y, glowR, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = k === 0 ? cobalt : (mode === 'qelm' ? crimson : '#1a1a1a');
+      ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.arc(pt.x, pt.y, 14, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
-      ctx.fillStyle = isDark ? '#121c2d' : '#ffffff';
-      ctx.strokeStyle = k === 0 ? sky : (mode === 'qelm' ? rose : teal);
-      ctx.lineWidth = 1.8;
-      ctx.beginPath(); ctx.arc(pt.x, pt.y, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-
-      // Needle
-      ctx.strokeStyle = k === 0 ? sky : (mode === 'qelm' ? rose : teal);
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = k === 0 ? cobalt : (mode === 'qelm' ? crimson : pine);
+      ctx.lineWidth = 1.9;
+      ctx.lineCap = 'round';
       ctx.beginPath();
       ctx.moveTo(pt.x, pt.y);
-      ctx.lineTo(pt.x + Math.sin(zVals[k] * 2) * 8, pt.y - zVals[k] * 10);
+      ctx.lineTo(pt.x + Math.sin(zVals[k] * 2) * 8, pt.y - zVals[k] * 9.5);
       ctx.stroke();
     });
 
-    // Right: Animated scrolling prediction trace
+    // Right: Animated prediction trace
     const px = leftW + 12;
     const pw = w - px - 22;
     const ptTop = 34;
@@ -158,20 +145,20 @@ export function mountQelmQrcLab(container) {
     const xOf = (i) => px + (i / (data.y.length - 1)) * pw;
     const yOf = (v) => ptTop + ph - ((v - minV) / span) * ph;
 
-    // Soft center gridline
-    ctx.strokeStyle = isDark ? 'rgba(148,184,218,0.12)' : 'rgba(37,99,166,0.09)';
+    // Fine baseline
+    ctx.strokeStyle = 'rgba(26, 26, 26, 0.1)';
     ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(px, yOf(0)); ctx.lineTo(px + pw, yOf(0)); ctx.stroke();
 
-    // Moving playhead line
+    // Vertical cursor hairline
     const playX = xOf(idx);
-    ctx.strokeStyle = isDark ? 'rgba(56,189,248,0.28)' : 'rgba(2,132,199,0.22)';
+    ctx.strokeStyle = 'rgba(177, 74, 22, 0.35)';
     ctx.beginPath(); ctx.moveTo(playX, ptTop); ctx.lineTo(playX, ptTop + ph); ctx.stroke();
 
     const drawSeries = (arr, col, lw, dash = false, limit = arr.length) => {
       ctx.strokeStyle = col;
       ctx.lineWidth = lw;
-      ctx.setLineDash(dash ? [5, 4] : []);
+      ctx.setLineDash(dash ? [4, 3] : []);
       ctx.beginPath();
       for (let i = 0; i < limit; i++) {
         const x = xOf(i), y = yOf(arr[i]);
@@ -181,23 +168,22 @@ export function mountQelmQrcLab(container) {
       ctx.setLineDash([]);
     };
 
-    // Full faint target + live drawn prediction up to playhead
-    drawSeries(data.y, targetCol, 1.7, true, data.y.length);
+    drawSeries(data.y, '#8b8a82', 1.4, true, data.y.length);
     if (mode === 'qelm' || mode === 'both') {
-      drawSeries(data.qelmPred, isDark ? 'rgba(251,113,133,0.32)' : 'rgba(225,29,72,0.25)', 1.5, false, data.y.length);
-      drawSeries(data.qelmPred, rose, 2.3, false, idx + 1);
-      ctx.fillStyle = rose;
-      ctx.beginPath(); ctx.arc(playX, yOf(data.qelmPred[idx]), 4.2, 0, Math.PI * 2); ctx.fill();
+      drawSeries(data.qelmPred, 'rgba(168, 32, 32, 0.24)', 1.2, false, data.y.length);
+      drawSeries(data.qelmPred, crimson, 2.0, false, idx + 1);
+      ctx.fillStyle = crimson;
+      ctx.beginPath(); ctx.arc(playX, yOf(data.qelmPred[idx]), 3.5, 0, Math.PI * 2); ctx.fill();
     }
     if (mode === 'qrc' || mode === 'both') {
-      drawSeries(data.qrcPred, isDark ? 'rgba(45,212,191,0.3)' : 'rgba(13,148,136,0.25)', 1.5, false, data.y.length);
-      drawSeries(data.qrcPred, teal, 2.5, false, idx + 1);
-      ctx.fillStyle = teal;
-      ctx.beginPath(); ctx.arc(playX, yOf(data.qrcPred[idx]), 4.5, 0, Math.PI * 2); ctx.fill();
+      drawSeries(data.qrcPred, 'rgba(18, 114, 97, 0.24)', 1.2, false, data.y.length);
+      drawSeries(data.qrcPred, pine, 2.2, false, idx + 1);
+      ctx.fillStyle = pine;
+      ctx.beginPath(); ctx.arc(playX, yOf(data.qrcPred[idx]), 3.8, 0, Math.PI * 2); ctx.fill();
     }
 
-    ctx.font = '600 10.5px Inter, sans-serif';
-    ctx.fillStyle = isDark ? '#9fb4ca' : '#6c849c';
+    ctx.font = '500 10px Inter, sans-serif';
+    ctx.fillStyle = '#686761';
     ctx.fillText('TARGET (dashed)  vs  LIVE READOUT', px, 22);
 
     rafId = requestAnimationFrame(draw);

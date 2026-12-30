@@ -1,7 +1,5 @@
 /**
- * Part 3 — Animated Echo State Property (Calm <-> Edge of Chaos <-> Chaotic)
- * Two twin trajectories start apart and sweep across the screen in real time,
- * plus an intuitive visual scaling bar for N qubits vs N classical nodes.
+ * Fig. 3 — Archival Print Echo State Property & Scaling Figure
  */
 
 import { mulberry32, buildESNWeights, runESN, setupHiDPICanvas } from './math_linalg.js';
@@ -14,39 +12,38 @@ export function mountEsnLab(container) {
   let rafId = null;
 
   container.innerHTML = `
-    <div class="anim-card">
-      <div class="anim-header">
-        <span class="anim-title">
-          <span class="pulse-dot"></span>
-          <span>Echo State Property: Twin Trajectories</span>
-        </span>
-        <div class="anim-controls-bar">
-          <button class="chip" data-r="0.45">Calm (0.45)</button>
-          <button class="chip active" data-r="0.92">Edge of Chaos (0.92)</button>
-          <button class="chip" data-r="1.85">Chaotic (1.85)</button>
+    <figure class="fig-stage">
+      <div class="fig-bar">
+        <span class="fig-title"><span class="fig-num">Fig. 3</span>Echo state property: twin trajectories</span>
+        <div class="fig-controls">
+          <div class="seg-tabs" role="group" aria-label="Spectral radius regime">
+            <button class="seg-btn" data-r="0.45">Calm (0.45)</button>
+            <button class="seg-btn active" data-r="0.92">Edge (0.92)</button>
+            <button class="seg-btn" data-r="1.85">Chaotic (1.85)</button>
+          </div>
         </div>
       </div>
 
-      <div class="anim-canvas-wrap">
-        <canvas id="p3-canvas" style="height:225px" aria-label="Animated twin ESN trajectories converging or diverging"></canvas>
+      <div class="fig-canvas-wrap">
+        <canvas id="p3-canvas" style="height:220px" aria-label="Animated twin ESN trajectories converging or diverging"></canvas>
       </div>
 
-      <div class="anim-controls-footer">
-        <div class="slider-inline-row">
+      <div class="fig-footer">
+        <div class="slider-row">
           <div class="slider-group">
             <div class="slider-head"><span>Spectral radius ρ</span><span class="slider-val" id="p3-rho-v">0.92</span></div>
             <input type="range" id="p3-rho" min="0.25" max="2.10" step="0.03" value="0.92" />
           </div>
           <div class="slider-group">
-            <div class="slider-head"><span>Scaling: N physical units</span><span class="slider-val" id="p3-n-v">6 units</span></div>
+            <div class="slider-head"><span>Physical units N</span><span class="slider-val" id="p3-n-v">6 units</span></div>
             <input type="range" id="p3-n" min="2" max="10" step="1" value="6" />
           </div>
         </div>
 
-        <div class="anim-mini-stats" id="p3-scale-strip"></div>
-        <p class="anim-note" id="p3-note"></p>
+        <div class="fig-readouts" id="p3-scale-strip"></div>
+        <p class="fig-caption" id="p3-note"></p>
       </div>
-    </div>
+    </figure>
   `;
 
   const canvas = container.querySelector('#p3-canvas');
@@ -61,8 +58,8 @@ export function mountEsnLab(container) {
     const paulis = Math.pow(4, nUnits) - 1;
     scaleEl.innerHTML = `
       <span>Classical ESN: <strong>${nUnits}</strong> states</span>
-      <span>Quantum Hilbert dim: <strong style="color:var(--accent)">2<sup>${nUnits}</sup> = ${hilbert.toLocaleString()}</strong></span>
-      <span>Pauli operators: <strong style="color:var(--indigo)">${paulis.toLocaleString()}</strong></span>
+      <span>Hilbert dim: <strong style="color:var(--cobalt)">2<sup>${nUnits}</sup> = ${hilbert.toLocaleString()}</strong></span>
+      <span>Pauli operators: <strong style="color:var(--sienna)">${paulis.toLocaleString()}</strong></span>
     `;
   }
 
@@ -85,21 +82,19 @@ export function mountEsnLab(container) {
     cursor = 0;
 
     if (!holds) {
-      noteEl.innerHTML = `<strong style="color:var(--rose)">Echo State Property broken:</strong> Even given the exact same input, the two starting states split apart forever (gap ${finalGap.toFixed(2)}).`;
+      noteEl.innerHTML = `<strong style="color:var(--crimson)">Echo state property broken:</strong> Given the exact same input, the two starting states split apart forever (gap ${finalGap.toFixed(2)}).`;
     } else if (rho < 0.65) {
-      noteEl.innerHTML = '<strong>Calm / overdamped:</strong> The two starting states merge immediately—very stable, but past inputs fade away quickly.';
+      noteEl.innerHTML = '<strong>Calm regime:</strong> The two starting states merge immediately—very stable, but past inputs fade quickly.';
     } else {
-      noteEl.innerHTML = '<strong style="color:var(--teal)">Edge of chaos sweet spot:</strong> The two waves merge cleanly so initial state washes out, while rich ripples persist for memory.';
+      noteEl.innerHTML = '<strong style="color:var(--pine)">Edge of chaos:</strong> The two waves merge so initial conditions wash out, while rich ripples persist for memory.';
     }
   }
 
   function draw() {
     if (!simData) return;
     cursor = Math.min(simData.traceA.length, cursor + 0.9);
-    if (cursor >= simData.traceA.length) cursor = simData.traceA.length;
 
-    const { ctx, w, h } = setupHiDPICanvas(canvas, 225);
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const { ctx, w, h } = setupHiDPICanvas(canvas, 220);
     ctx.clearRect(0, 0, w, h);
 
     const pad = { l: 24, r: 22, t: 30, b: 22 };
@@ -111,28 +106,24 @@ export function mountEsnLab(container) {
     const xOf = (i) => pad.l + (i / (len - 1)) * pw;
     const yOf = (v) => pad.t + ph * 0.5 - Math.max(-1, Math.min(1, v * 1.15)) * (ph * 0.44);
 
-    // Zero line
-    ctx.strokeStyle = isDark ? 'rgba(148,184,218,0.14)' : 'rgba(37,99,166,0.1)';
+    ctx.strokeStyle = 'rgba(26, 26, 26, 0.1)';
+    ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(pad.l, yOf(0)); ctx.lineTo(w - pad.r, yOf(0)); ctx.stroke();
 
-    // Shaded difference ribbon between the two trajectories
-    ctx.fillStyle = simData.holds
-      ? (isDark ? 'rgba(45,212,191,0.14)' : 'rgba(13,148,136,0.12)')
-      : (isDark ? 'rgba(251,113,133,0.18)' : 'rgba(225,29,72,0.14)');
+    // Subtle shaded difference band
+    ctx.fillStyle = simData.holds ? 'rgba(18, 114, 97, 0.11)' : 'rgba(168, 32, 32, 0.13)';
     ctx.beginPath();
     for (let i = 0; i < lim; i++) {
       const x = xOf(i), y = yOf(simData.traceA[i]);
       if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     }
-    for (let i = lim - 1; i >= 0; i--) {
-      ctx.lineTo(xOf(i), yOf(simData.traceB[i]));
-    }
+    for (let i = lim - 1; i >= 0; i--) ctx.lineTo(xOf(i), yOf(simData.traceB[i]));
     ctx.closePath();
     ctx.fill();
 
     const drawCurve = (arr, col) => {
       ctx.strokeStyle = col;
-      ctx.lineWidth = 2.1;
+      ctx.lineWidth = 1.9;
       ctx.beginPath();
       for (let i = 0; i < lim; i++) {
         const x = xOf(i), y = yOf(arr[i]);
@@ -141,15 +132,15 @@ export function mountEsnLab(container) {
       ctx.stroke();
     };
 
-    drawCurve(simData.traceA, isDark ? '#38bdf8' : '#2563a6');
-    drawCurve(simData.traceB, isDark ? '#fbbf24' : '#d97706');
+    drawCurve(simData.traceA, '#2546ba');
+    drawCurve(simData.traceB, '#b14a16');
 
-    ctx.font = '600 10.5px Inter, sans-serif';
-    ctx.fillStyle = isDark ? '#9fb4ca' : '#6c849c';
-    ctx.fillText('TWO DIFFERENT INITIAL STATES · SAME INPUT STREAM', pad.l, 18);
+    ctx.font = '500 10px Inter, sans-serif';
+    ctx.fillStyle = '#686761';
+    ctx.fillText('TWO STARTING STATES · SAME INPUT STREAM', pad.l, 18);
 
-    ctx.fillStyle = simData.holds ? (isDark ? '#2dd4bf' : '#0d9488') : (isDark ? '#fb7185' : '#e11d48');
-    ctx.fillText(simData.holds ? '● Converged (ESP holds)' : '● Diverging (Chaotic)', w - pad.r - 145, 18);
+    ctx.fillStyle = simData.holds ? '#127261' : '#a82020';
+    ctx.fillText(simData.holds ? 'Converged (ESP holds)' : 'Diverging (Chaotic)', w - pad.r - 125, 18);
 
     rafId = requestAnimationFrame(draw);
   }

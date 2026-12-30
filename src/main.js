@@ -1,5 +1,5 @@
 /**
- * QRC — Minimalist Editorial Book Shell, Theme Toggle & Slide-Over Contents Drawer
+ * App Shell — Quiet Print Monograph Chrome & Slide-Over Contents
  */
 
 import { CHAPTERS } from './data/chapters.js';
@@ -7,26 +7,20 @@ import { FLASHCARDS } from './data/flashcards.js';
 import { renderHomeView } from './views/home.js';
 import { renderChapterView } from './views/chapter.js';
 import { renderReviewView } from './views/review.js';
-import { getTheme, toggleTheme, getDeckSummary } from './utils/storage.js';
+import { getDeckSummary } from './utils/storage.js';
 
 const app = document.getElementById('app');
 let cleanupView = null;
 
 function brandMark() {
   return `
-    <svg width="16" height="16" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-      <circle cx="32" cy="32" r="22" stroke="var(--accent)" stroke-width="4.2"/>
-      <ellipse cx="32" cy="32" rx="22" ry="8.5" stroke="var(--sky)" stroke-opacity="0.7" stroke-width="2.5"/>
-      <line x1="32" y1="32" x2="46" y2="16" stroke="var(--text-primary)" stroke-width="4" stroke-linecap="round"/>
-      <circle cx="46" cy="16" r="4.5" fill="var(--sky)"/>
+    <svg width="18" height="18" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <circle cx="32" cy="32" r="23" stroke="#1a1a1a" stroke-width="3.6"/>
+      <ellipse cx="32" cy="32" rx="23" ry="8.5" stroke="#b14a16" stroke-opacity="0.55" stroke-width="2.2"/>
+      <line x1="32" y1="32" x2="46" y2="16" stroke="#b14a16" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="46" cy="16" r="4" fill="#b14a16"/>
     </svg>
   `;
-}
-
-function themeSvg(theme) {
-  return theme === 'dark'
-    ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`
-    : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`;
 }
 
 function buildShell() {
@@ -34,23 +28,17 @@ function buildShell() {
     <header class="topbar">
       <div class="topbar-inner">
         <a href="#/" class="brand">
-          <span class="brand-mark">${brandMark()}</span>
+          ${brandMark()}
           <span>Quantum Reservoir</span>
         </a>
 
-        <div class="topbar-right">
+        <nav class="topbar-nav" aria-label="Primary">
           <a href="#/" class="nav-link" data-nav="home">Home</a>
           <a href="#/review" class="nav-link" data-nav="review">
-            <span>Review</span>
-            <span class="nav-pill-count zero" id="nav-due-count">0</span>
+            Review<span class="nav-count zero" id="nav-due-count"></span>
           </a>
-          <button class="icon-btn" id="btn-theme" aria-label="Toggle theme" title="Toggle light or dark mode">
-            ${themeSvg(getTheme())}
-          </button>
-          <button class="icon-btn" id="btn-contents" aria-label="Open contents" title="Contents">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
-          </button>
-        </div>
+          <button class="menu-trigger" id="btn-contents" aria-label="Open contents">Contents</button>
+        </nav>
       </div>
     </header>
 
@@ -58,25 +46,20 @@ function buildShell() {
 
     <footer class="site-footer">
       <div class="footer-inner">
-        <span>Quantum Reservoir Computing — Interactive Book</span>
+        <span>Quantum Reservoir Computing</span>
         <div class="footer-links">
-          ${CHAPTERS.map((c) => `<a href="#/${c.slug}">Part ${c.number}</a>`).join('')}
+          ${CHAPTERS.map((c) => `<a href="#/${c.slug}">${c.number}</a>`).join('')}
           <a href="#/review">Review</a>
+          <a href="https://eybmits.github.io/">Markus Baumann</a>
         </div>
       </div>
     </footer>
 
-    <!-- Clean Slide-Over Contents Drawer (Zero Overlap) -->
     <div class="drawer-backdrop" id="drawer-bg"></div>
     <aside class="contents-drawer" id="drawer-panel" aria-label="Table of contents">
       <div class="drawer-header">
-        <a href="#/" class="brand drawer-link" style="font-size:1rem">
-          <span class="brand-mark">${brandMark()}</span>
-          <span>Contents</span>
-        </a>
-        <button class="icon-btn" id="btn-close-drawer" aria-label="Close contents">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-        </button>
+        <span>Contents</span>
+        <button class="btn-quiet" id="btn-close-drawer" aria-label="Close contents">Close</button>
       </div>
       <div class="drawer-body">
         <div class="drawer-section-label">Chapters</div>
@@ -89,17 +72,12 @@ function buildShell() {
         `
         ).join('')}
 
-        <div class="drawer-section-label" style="margin-top:1.25rem">Pages</div>
-        <a href="#/" class="drawer-item drawer-link" data-drawer-slug="home"><span class="drawer-num">·</span><span>Home</span></a>
+        <div class="drawer-section-label" style="margin-top:20px">Index</div>
+        <a href="#/" class="drawer-item drawer-link" data-drawer-slug="home"><span class="drawer-num">·</span><span>Overview</span></a>
         <a href="#/review" class="drawer-item drawer-link" data-drawer-slug="review"><span class="drawer-num">·</span><span>Review cards</span></a>
       </div>
     </aside>
   `;
-
-  const themeBtn = document.getElementById('btn-theme');
-  themeBtn.addEventListener('click', () => {
-    themeBtn.innerHTML = themeSvg(toggleTheme());
-  });
 
   const panel = document.getElementById('drawer-panel');
   const bg = document.getElementById('drawer-bg');
@@ -117,7 +95,7 @@ function updateBadge() {
   const sum = getDeckSummary(FLASHCARDS);
   const el = document.getElementById('nav-due-count');
   if (el) {
-    el.textContent = String(sum.due);
+    el.textContent = sum.due > 0 ? ` (${sum.due})` : '';
     el.classList.toggle('zero', sum.due === 0);
   }
 }
@@ -144,11 +122,11 @@ function renderRoute() {
   } else if (route === 'review') {
     document.querySelector('[data-nav="review"]')?.classList.add('active');
     document.querySelector('[data-drawer-slug="review"]')?.classList.add('active');
-    document.title = 'Review Cards — Quantum Reservoir';
+    document.title = 'Review Cards — Quantum Reservoir Computing';
     cleanupView = renderReviewView(stage);
   } else if (ch) {
     document.querySelector(`[data-drawer-slug="${ch.slug}"]`)?.classList.add('active');
-    document.title = `${ch.title} — Quantum Reservoir`;
+    document.title = `${ch.title} — Quantum Reservoir Computing`;
     cleanupView = renderChapterView(stage, ch.slug, sub);
   } else {
     document.querySelector('[data-nav="home"]')?.classList.add('active');

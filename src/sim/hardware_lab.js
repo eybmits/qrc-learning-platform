@@ -1,7 +1,5 @@
 /**
- * Part 4 — Animated Physical Quantum Reservoir Explorer
- * Watch an excitation pulse physically travel through Superconducting chips,
- * Rydberg neutral-atom tweezers, Photonic fiber delay loops, and Trapped Ions!
+ * Fig. 4 — Archival Print Physical Hardware Propagation Figure
  */
 
 import { setupHiDPICanvas } from './math_linalg.js';
@@ -12,28 +10,28 @@ const HARDWARE = [
     label: 'Superconducting',
     speed: '10–100 ns',
     coherence: '50–300 μs',
-    note: '<strong>Superconducting transmons:</strong> Microwave pulses hop across a 2D chip grid in nanoseconds. Fast throughput, balanced against frequency drift and periodic recalibration.',
+    note: '<strong>Superconducting transmons:</strong> Microwave pulses hop across a 2D chip grid in nanoseconds. Fast throughput, traded against frequency drift and periodic recalibration.',
   },
   {
     id: 'rydberg',
-    label: 'Neutral Atoms',
+    label: 'Neutral atoms',
     speed: '0.5–5 μs',
     coherence: '1–10 ms',
-    note: '<strong>Rydberg atom arrays:</strong> Laser-trapped atoms arranged in custom 2D shapes interact via 1/r⁶ Rydberg forces, naturally implementing analog Ising reservoirs over 100+ qubits.',
+    note: '<strong>Rydberg atom arrays:</strong> Optical-tweezer atoms arranged in custom 2D shapes interact via 1/r⁶ Rydberg forces, naturally implementing analog Ising reservoirs over 100+ qubits.',
   },
   {
     id: 'photonic',
-    label: 'Photonic Loop',
+    label: 'Photonic loop',
     speed: 'ps–ns (GHz)',
     coherence: 'Loss-limited',
-    note: '<strong>Photonic delay loop:</strong> A single nonlinear optical device + a fiber loop turns time slots into virtual nodes circulating at the speed of light.',
+    note: '<strong>Photonic delay loop:</strong> A single nonlinear optical device paired with a fiber loop turns time slots into virtual nodes circulating at the speed of light.',
   },
   {
     id: 'ions',
-    label: 'Trapped Ions',
+    label: 'Trapped ions',
     speed: '20–200 μs',
     coherence: '10 ms–10 s',
-    note: '<strong>Trapped ions:</strong> Shared vibrational modes connect every ion to every other ion (all-to-all coupling) with extraordinarily long quantum memory.',
+    note: '<strong>Trapped ions:</strong> Shared vibrational modes couple every ion to every other ion (all-to-all connectivity) with long quantum coherence.',
   },
 ];
 
@@ -43,27 +41,26 @@ export function mountHardwareLab(container) {
   let rafId = null;
 
   container.innerHTML = `
-    <div class="anim-card">
-      <div class="anim-header">
-        <span class="anim-title">
-          <span class="pulse-dot"></span>
-          <span>Live Physical Signal Propagation</span>
-        </span>
-        <div class="anim-controls-bar">
-          ${HARDWARE.map((h, i) => `<button class="chip ${i === 0 ? 'active' : ''}" data-hw="${h.id}">${h.label}</button>`).join('')}
-          <button class="chip" data-act="fire">Send pulse</button>
+    <figure class="fig-stage">
+      <div class="fig-bar">
+        <span class="fig-title"><span class="fig-num">Fig. 4</span>Signal propagation across hardware</span>
+        <div class="fig-controls">
+          <div class="seg-tabs" role="group" aria-label="Hardware platform">
+            ${HARDWARE.map((h, i) => `<button class="seg-btn ${i === 0 ? 'active' : ''}" data-hw="${h.id}">${h.label}</button>`).join('')}
+          </div>
+          <button class="btn-quiet" data-act="fire">Send pulse</button>
         </div>
       </div>
 
-      <div class="anim-canvas-wrap" style="cursor:pointer" title="Click to inject a fresh pulse">
-        <canvas id="p4-canvas" style="height:245px" aria-label="Animated pulse traveling across physical quantum reservoir hardware"></canvas>
+      <div class="fig-canvas-wrap" style="cursor:crosshair" title="Click to send a fresh pulse">
+        <canvas id="p4-canvas" style="height:240px" aria-label="Animated pulse traveling across physical quantum reservoir hardware"></canvas>
       </div>
 
-      <div class="anim-controls-footer">
-        <div class="anim-mini-stats" id="p4-stats"></div>
-        <p class="anim-note" id="p4-note"></p>
+      <div class="fig-footer">
+        <div class="fig-readouts" id="p4-stats"></div>
+        <p class="fig-caption" id="p4-note"></p>
       </div>
-    </div>
+    </figure>
   `;
 
   const canvas = container.querySelector('#p4-canvas');
@@ -113,17 +110,16 @@ export function mountHardwareLab(container) {
         }
       }
     } else if (id === 'photonic') {
-      const n = 12, rx = Math.min(w * 0.34, 175), ry = 72;
+      const n = 12, rx = Math.min(w * 0.34, 175), ry = 70;
       for (let i = 0; i < n; i++) {
         const a = (i / n) * Math.PI * 2 - Math.PI;
         pts.push({ x: cx + Math.cos(a) * rx, y: cy + Math.sin(a) * ry, dist: i * 0.52 });
         edges.push([i, (i + 1) % n]);
       }
     } else {
-      // Trapped ion linear chain with all-to-all phonon arcs
       const n = 7, span = Math.min(w * 0.72, 420);
       for (let i = 0; i < n; i++) {
-        pts.push({ x: cx - span / 2 + (i / (n - 1)) * span, y: cy + 8, dist: i * 0.55 });
+        pts.push({ x: cx - span / 2 + (i / (n - 1)) * span, y: cy + 12, dist: i * 0.55 });
       }
       for (let i = 0; i < n; i++) {
         for (let j = i + 1; j < n; j++) edges.push([i, j]);
@@ -138,28 +134,21 @@ export function mountHardwareLab(container) {
     pulseTime += 0.075;
     if (pulseTime > 8.5) pulseTime = 0;
 
-    const { ctx, w, h } = setupHiDPICanvas(canvas, 245);
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const { ctx, w, h } = setupHiDPICanvas(canvas, 240);
     ctx.clearRect(0, 0, w, h);
 
     const { pts, edges } = buildGeometry(active.id, w, h);
-    const sky = isDark ? '#38bdf8' : '#0284c7';
-    const indigo = isDark ? '#a5b4fc' : '#4f46e5';
 
-    // Excitation energy of each node as wave sweeps outward
     const energies = pts.map((p) => {
       const d = pulseTime - p.dist * 0.75;
-      if (d < 0) return 0.08 + 0.04 * Math.sin(t + p.dist);
+      if (d < 0) return 0.06 + 0.03 * Math.sin(t + p.dist);
       return Math.min(1, Math.exp(-d * 0.55) * (0.65 + 0.35 * Math.cos(d * 3.2)));
     });
 
-    // Draw edges (curved phonon arcs for trapped ions)
     edges.forEach(([a, b]) => {
       const e = (energies[a] + energies[b]) * 0.5;
-      ctx.strokeStyle = isDark
-        ? `rgba(56, 189, 248, ${0.14 + e * 0.65})`
-        : `rgba(37, 99, 166, ${0.12 + e * 0.6})`;
-      ctx.lineWidth = 1.1 + e * 1.9;
+      ctx.strokeStyle = `rgba(177, 74, 22, ${0.14 + e * 0.68})`;
+      ctx.lineWidth = 1 + e * 1.6;
       ctx.beginPath();
       if (active.id === 'ions') {
         const midX = (pts[a].x + pts[b].x) * 0.5;
@@ -173,37 +162,35 @@ export function mountHardwareLab(container) {
       ctx.stroke();
     });
 
-    // Draw orbiting photon packet for photonic loop
+    // Crisp orbiting optical pulse bead for photonic loop
     if (active.id === 'photonic') {
       const ang = (pulseTime / 8.5) * Math.PI * 2 - Math.PI;
-      const rx = Math.min(w * 0.34, 175), ry = 72;
+      const rx = Math.min(w * 0.34, 175), ry = 70;
       const px = w * 0.5 + Math.cos(ang) * rx;
       const py = h * 0.52 + Math.sin(ang) * ry;
-      const g = ctx.createRadialGradient(px, py, 2, px, py, 24);
-      g.addColorStop(0, sky);
-      g.addColorStop(1, 'transparent');
-      ctx.fillStyle = g;
-      ctx.beginPath(); ctx.arc(px, py, 24, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#2546ba';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(px, py, 14, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = '#2546ba';
+      ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.fill();
     }
 
-    // Draw physical nodes
     pts.forEach((p, idx) => {
       const e = energies[idx];
-      const halo = 13 + e * 16;
-      const g = ctx.createRadialGradient(p.x, p.y, 2, p.x, p.y, halo);
-      g.addColorStop(0, idx === 0 ? 'rgba(2,132,199,0.42)' : `rgba(99,102,241,${0.12 + e * 0.42})`);
-      g.addColorStop(1, 'transparent');
-      ctx.fillStyle = g;
-      ctx.beginPath(); ctx.arc(p.x, p.y, halo, 0, Math.PI * 2); ctx.fill();
+      if (e > 0.35) {
+        ctx.strokeStyle = idx === 0 ? 'rgba(37, 70, 186, 0.35)' : `rgba(177, 74, 22, ${e * 0.38})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 13 + e * 6, 0, Math.PI * 2); ctx.stroke();
+      }
 
-      ctx.fillStyle = isDark ? '#121c2d' : '#ffffff';
-      ctx.strokeStyle = idx === 0 ? sky : (e > 0.45 ? sky : indigo);
-      ctx.lineWidth = 1.6 + e * 1.1;
-      ctx.beginPath(); ctx.arc(p.x, p.y, 9.5 + e * 2.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = idx === 0 ? '#2546ba' : (e > 0.45 ? '#b14a16' : '#1a1a1a');
+      ctx.lineWidth = 1.3 + e * 0.9;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 8.5 + e * 2.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
-      ctx.fillStyle = idx === 0 ? sky : indigo;
-      ctx.globalAlpha = 0.25 + e * 0.75;
-      ctx.beginPath(); ctx.arc(p.x, p.y, 3.8, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = idx === 0 ? '#2546ba' : '#b14a16';
+      ctx.globalAlpha = 0.2 + e * 0.8;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 3.2, 0, Math.PI * 2); ctx.fill();
       ctx.globalAlpha = 1;
     });
 

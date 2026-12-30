@@ -1,7 +1,5 @@
 /**
- * QRC — Serene Single-Column Chapter Reading View
- * Clean editorial measure, interactive animations embedded inline,
- * optional expandable math disclosures, and gentle spaced-repetition cards.
+ * Chapter View — Quiet Single-Column Print Essay Shell
  */
 
 import { CHAPTERS, getChapter, getChapterIndex } from '../data/chapters.js';
@@ -37,7 +35,7 @@ function renderBlock(block) {
       <details class="deeper-box">
         <summary>${block.title}</summary>
         <div class="deeper-body">
-          ${block.eq ? `<div class="eq-card" style="margin:0 0 0.85rem">${mathDisplay(block.eq)}</div>` : ''}
+          ${block.eq ? `<div class="eq-card">${mathDisplay(block.eq)}</div>` : ''}
           ${block.body ? `<p>${formatRichText(block.body)}</p>` : ''}
         </div>
       </details>
@@ -80,10 +78,10 @@ function mountCheckpoint(host, cpId, title) {
       <div class="review-card-box">
         <div class="review-top">
           <span class="review-label">${title} · ${idx + 1}/${cards.length}</span>
-          <div class="review-dots">
+          <div class="review-ticks">
             ${cards
               .map(
-                (c, i) => `<button class="review-dot ${i === idx ? 'current' : ''} ${
+                (c, i) => `<button class="review-tick ${i === idx ? 'current' : ''} ${
                   done.has(c.id) || loadState().cards[c.id]?.reps > 0 ? 'done' : ''
                 }" data-j="${i}" aria-label="Card ${i + 1}"></button>`
               )
@@ -96,11 +94,11 @@ function mountCheckpoint(host, cpId, title) {
         ${
           !revealed
             ? `
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
             <button class="btn btn-primary btn-sm" data-a="show">Show answer</button>
-            <div style="display:flex;gap:0.3rem">
-              <button class="btn btn-ghost btn-sm" data-a="prev" ${idx === 0 ? 'disabled' : ''}>←</button>
-              <button class="btn btn-ghost btn-sm" data-a="next" ${idx === cards.length - 1 ? 'disabled' : ''}>→</button>
+            <div style="display:flex;gap:6px">
+              <button class="btn-quiet" data-a="prev" ${idx === 0 ? 'disabled' : ''}>←</button>
+              <button class="btn-quiet" data-a="next" ${idx === cards.length - 1 ? 'disabled' : ''}>→</button>
             </div>
           </div>
         `
@@ -110,7 +108,7 @@ function mountCheckpoint(host, cpId, title) {
             ${
               showExp
                 ? `<div class="review-exp">${formatRichText(card.exp)}</div>`
-                : `<button class="btn btn-ghost btn-sm" style="margin-top:0.5rem;padding-left:0" data-a="exp">+ More detail</button>`
+                : `<button class="btn-link" style="margin-top:8px;font-size:13px" data-a="exp">More detail</button>`
             }
           </div>
           <div class="rate-row">
@@ -165,18 +163,18 @@ export function renderChapterView(root, slug, anchorId = null) {
   root.innerHTML = `
     <article class="essay-shell">
       <div class="essay-kicker">
-        <a href="#/" style="color:var(--text-muted)">Home</a>
-        <span style="color:var(--text-muted)">·</span>
-        <span>Part ${ch.number} of ${CHAPTERS.length}</span>
-        <span style="color:var(--text-muted)">·</span>
-        <span style="color:var(--text-muted)">${ch.readTime}</span>
+        <a href="#/">Home</a>
+        <span>/</span>
+        <strong>Part ${ch.number} of ${CHAPTERS.length}</strong>
+        <span>·</span>
+        <span>${ch.readTime}</span>
       </div>
       <h1 class="essay-title">${ch.title}</h1>
       <p class="essay-lead">${ch.subtitle}</p>
 
-      <div class="essay-section-pills" aria-label="Jump to section">
-        ${ch.sections.map((s) => `<a href="#/${ch.slug}/${s.id}" class="section-jump-pill" data-jump-sec="${s.id}">${s.heading}</a>`).join('')}
-      </div>
+      <nav class="essay-toc-bar" aria-label="In this chapter">
+        ${ch.sections.map((s) => `<a href="#/${ch.slug}/${s.id}" data-jump-sec="${s.id}">${s.heading}</a>`).join('')}
+      </nav>
 
       <div class="prose">
         ${ch.sections
@@ -195,12 +193,12 @@ export function renderChapterView(root, slug, anchorId = null) {
         ${
           prev
             ? `<a href="#/${prev.slug}" class="essay-nav-link"><span class="essay-nav-dir">← Previous</span><span class="essay-nav-title">${prev.number}. ${prev.title}</span></a>`
-            : `<a href="#/" class="essay-nav-link"><span class="essay-nav-dir">← Overview</span><span class="essay-nav-title">All Chapters</span></a>`
+            : `<a href="#/" class="essay-nav-link"><span class="essay-nav-dir">← Overview</span><span class="essay-nav-title">All chapters</span></a>`
         }
         ${
           next
             ? `<a href="#/${next.slug}" class="essay-nav-link next"><span class="essay-nav-dir">Next →</span><span class="essay-nav-title">${next.number}. ${next.title}</span></a>`
-            : `<a href="#/review" class="essay-nav-link next"><span class="essay-nav-dir">Finish →</span><span class="essay-nav-title">Review Flashcards</span></a>`
+            : `<a href="#/review" class="essay-nav-link next"><span class="essay-nav-dir">Finish →</span><span class="essay-nav-title">Review flashcards</span></a>`
         }
       </nav>
     </article>

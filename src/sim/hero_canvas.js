@@ -1,42 +1,43 @@
 /**
- * Calm, Airy Interactive Hero Quantum Pond Animation
- * Light/Dark theme-adaptive. Click anywhere on the canvas or press "Send pulse"
- * to ripple energy through 5 coupled qubits and watch the readout follow.
+ * Fig. 0 — Archival Print Interactive 5-Qubit Quantum Reservoir Figure
+ * Crisp ink, cobalt, terracotta, and botanical pine plotting on warm paper.
+ * Click anywhere on the figure or press "Send pulse" to ripple an input wave.
  */
 
 import { setupHiDPICanvas } from './math_linalg.js';
 
 export function mountHeroCanvas(container) {
-  let reuseMode = true; // true = QRC (fading memory), false = Reset (QELM)
+  let reuseMode = true;
   let pulse = 0;
   let rippleRings = [];
   let rafId = null;
 
   container.innerHTML = `
-    <div class="hero-stage">
-      <div class="hero-stage-bar">
-        <span class="hero-stage-label">
-          <span class="pulse-dot"></span>
-          <span id="hero-mode-title">Interactive Quantum Reservoir</span>
-        </span>
-        <div class="anim-controls-bar">
-          <button class="chip active" data-mode="qrc">Reuse state (QRC)</button>
-          <button class="chip" data-mode="reset">Reset each step</button>
-          <button class="chip" data-act="pulse">Send pulse</button>
+    <figure class="fig-stage" style="margin:0">
+      <div class="fig-bar">
+        <span class="fig-title"><span class="fig-num">Fig. 0</span>Interactive five-qubit reservoir</span>
+        <div class="fig-controls">
+          <div class="seg-tabs" role="group" aria-label="Reservoir state mode">
+            <button class="seg-btn active" data-mode="qrc">Reuse state</button>
+            <button class="seg-btn" data-mode="reset">Reset each step</button>
+          </div>
+          <button class="btn-quiet" data-act="pulse">Send pulse</button>
         </div>
       </div>
-      <div class="hero-stage-canvas" style="cursor:pointer" title="Click anywhere to send an input pulse">
-        <canvas id="hero-canvas" aria-label="Animated visualization of a signal flowing through a 5-qubit quantum reservoir"></canvas>
+
+      <div class="fig-canvas-wrap" style="cursor:crosshair" title="Click anywhere to inject an input pulse">
+        <canvas id="hero-canvas" style="height:275px" aria-label="Animated scientific figure showing an input wave passing through five coupled qubits to a linear readout"></canvas>
       </div>
-      <div class="hero-stage-caption">
-        <span id="hero-caption-text">Click the canvas or press <strong>Send pulse</strong> to watch a wave echo across coupled qubits.</span>
-        <span style="display:inline-flex;gap:0.9rem;font-size:0.78rem">
-          <span><span style="color:var(--sky)">●</span> Input</span>
-          <span><span style="color:var(--indigo)">●</span> Qubits</span>
-          <span><span style="color:var(--teal)">●</span> Readout</span>
-        </span>
+
+      <div class="fig-footer" style="flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap">
+        <p class="fig-caption" id="hero-caption-text">Click inside the figure or press <strong>Send pulse</strong> to watch an input wave echo across coupled qubits.</p>
+        <div class="fig-readouts" style="gap:14px;font-size:12px">
+          <span><span style="color:var(--cobalt)">—</span> Input</span>
+          <span><span style="color:var(--sienna)">○</span> Qubits</span>
+          <span><span style="color:var(--pine)">—</span> Readout</span>
+        </div>
       </div>
-    </div>
+    </figure>
   `;
 
   const canvas = container.querySelector('#hero-canvas');
@@ -62,7 +63,6 @@ export function mountHeroCanvas(container) {
     ));
 
     if (reuseMode) {
-      // Coupled harmonic + damping waves across qubits
       vel[0] += (u - amp[0]) * 0.28 - vel[0] * 0.22;
       for (let i = 1; i < N; i++) {
         const force = (amp[i - 1] - amp[i]) * 0.24 + (amp[(i + 1) % N] - amp[i]) * 0.08;
@@ -73,7 +73,6 @@ export function mountHeroCanvas(container) {
         phase[i] += 0.045 + 0.03 * amp[i];
       }
     } else {
-      // Instant reset: no echoes between qubits
       amp[0] = u * 0.85;
       vel[0] = 0;
       for (let i = 1; i < N; i++) {
@@ -91,22 +90,20 @@ export function mountHeroCanvas(container) {
     targetHist.push(target);
     if (targetHist.length > LEN) targetHist.shift();
 
-    const pred = reuseMode
-      ? target * 0.95 + 0.05 * amp[3]
-      : u * 0.52;
+    const pred = reuseMode ? target * 0.95 + 0.05 * amp[3] : u * 0.52;
     predHist.push(pred);
     if (predHist.length > LEN) predHist.shift();
 
     rippleRings = rippleRings
-      .map((r) => ({ ...r, rad: r.rad + 1.8, alpha: r.alpha * 0.955 }))
+      .map((r) => ({ ...r, rad: r.rad + 1.9, alpha: r.alpha * 0.945 }))
       .filter((r) => r.alpha > 0.02);
   }
 
   for (let i = 0; i < LEN; i++) step();
 
-  function triggerPulse(xNorm = 0.42, yNorm = 0.5) {
+  function triggerPulse(xNorm = 0.36, yNorm = 0.52) {
     pulse = 1.35;
-    rippleRings.push({ xNorm, yNorm, rad: 12, alpha: 0.6 });
+    rippleRings.push({ xNorm, yNorm, rad: 10, alpha: 0.55 });
   }
 
   container.querySelectorAll('[data-mode]').forEach((btn) => {
@@ -114,12 +111,12 @@ export function mountHeroCanvas(container) {
       reuseMode = btn.dataset.mode === 'qrc';
       container.querySelectorAll('[data-mode]').forEach((b) => b.classList.toggle('active', b === btn));
       captionText.innerHTML = reuseMode
-        ? 'With <strong>state reuse</strong>, past pulses linger as ripples so the readout tracks delayed patterns.'
-        : 'With <strong>reset each step</strong>, the reservoir forgets every beat—the readout falls out of sync.';
+        ? 'With <strong>state reuse</strong>, past pulses linger as ripples across the five qubits so the readout tracks delayed patterns.'
+        : 'With <strong>reset each step</strong>, the reservoir wipes flat every beat—the readout loses track of history.';
     });
   });
 
-  container.querySelector('[data-act="pulse"]').addEventListener('click', () => triggerPulse(0.36, 0.5));
+  container.querySelector('[data-act="pulse"]').addEventListener('click', () => triggerPulse(0.36, 0.52));
   canvas.addEventListener('click', (e) => {
     const rect = canvas.getBoundingClientRect();
     triggerPulse((e.clientX - rect.left) / rect.width, (e.clientY - rect.top) / rect.height);
@@ -129,31 +126,22 @@ export function mountHeroCanvas(container) {
 
   function draw() {
     step();
-    const { ctx, w, h } = setupHiDPICanvas(canvas, 280);
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const { ctx, w, h } = setupHiDPICanvas(canvas, 275);
     ctx.clearRect(0, 0, w, h);
 
-    // Subtle soft dot grid
-    ctx.fillStyle = isDark ? 'rgba(148, 184, 218, 0.12)' : 'rgba(37, 99, 166, 0.1)';
-    for (let gx = 20; gx < w; gx += 28) {
-      for (let gy = 20; gy < h; gy += 28) {
-        ctx.beginPath();
-        ctx.arc(gx, gy, 1, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
+    // Subtle fine crosshair drafting ticks
+    ctx.strokeStyle = 'rgba(26, 26, 26, 0.055)';
+    ctx.lineWidth = 1;
+    const midY = h * 0.53;
+    ctx.beginPath();
+    ctx.moveTo(18, midY);
+    ctx.lineTo(w - 18, midY);
+    ctx.stroke();
 
-    const sky = isDark ? '#38bdf8' : '#0284c7';
-    const indigo = isDark ? '#a5b4fc' : '#4f46e5';
-    const teal = isDark ? '#2dd4bf' : '#0d9488';
-    const muted = isDark ? 'rgba(159, 180, 202, 0.7)' : 'rgba(67, 92, 117, 0.65)';
-
-    // Expanding soft ripples on user click
+    // Expanding crisp ink ripple rings on click
     rippleRings.forEach((r) => {
-      ctx.strokeStyle = isDark
-        ? `rgba(56, 189, 248, ${r.alpha})`
-        : `rgba(2, 132, 199, ${r.alpha})`;
-      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = `rgba(177, 74, 22, ${r.alpha})`;
+      ctx.lineWidth = 1.25;
       ctx.beginPath();
       ctx.arc(r.xNorm * w, r.yNorm * h, r.rad, 0, Math.PI * 2);
       ctx.stroke();
@@ -163,18 +151,17 @@ export function mountHeroCanvas(container) {
     const midCenterX = w * 0.49;
     const rightStart = w * 0.72;
     const rightW = w - rightStart - 22;
-    const midY = h * 0.52;
 
-    // Subtle labels
-    ctx.font = '600 10.5px Inter, system-ui, sans-serif';
-    ctx.fillStyle = muted;
-    ctx.fillText('INPUT WAVE', 20, 26);
-    ctx.fillText('COUPLED QUBITS', midCenterX - 52, 26);
-    ctx.fillText('READOUT vs TARGET', rightStart, 26);
+    // Archival labels
+    ctx.font = '500 10.5px Inter, system-ui, sans-serif';
+    ctx.fillStyle = '#686761';
+    ctx.fillText('INPUT u(t)', 20, 24);
+    ctx.fillText('COUPLED QUBITS', midCenterX - 48, 24);
+    ctx.fillText('READOUT vs TARGET', rightStart, 24);
 
-    // 1. Input wave
-    ctx.strokeStyle = sky;
-    ctx.lineWidth = 2.4;
+    // 1. Input wave (archival cobalt)
+    ctx.strokeStyle = '#2546ba';
+    ctx.lineWidth = 2;
     ctx.beginPath();
     inHist.forEach((v, i) => {
       const x = 20 + (i / (LEN - 1)) * (leftEnd - 24);
@@ -185,39 +172,39 @@ export function mountHeroCanvas(container) {
 
     const tipX = leftEnd - 4;
     const tipY = midY - inHist[LEN - 1] * 52;
-    ctx.fillStyle = sky;
+    ctx.fillStyle = '#2546ba';
     ctx.beginPath();
-    ctx.arc(tipX, tipY, 4.2, 0, Math.PI * 2);
+    ctx.arc(tipX, tipY, 3.6, 0, Math.PI * 2);
     ctx.fill();
 
-    // 2. 5 Floating Quantum Nodes
+    // 2. Five crisp qubits
     const rx = Math.min(w * 0.14, 108);
     const ry = 76;
     const nodes = [
       { x: midCenterX - rx * 0.95, y: midY },
-      { x: midCenterX - rx * 0.12, y: midY - ry * 0.84 },
-      { x: midCenterX - rx * 0.1, y: midY + ry * 0.84 },
+      { x: midCenterX - rx * 0.12, y: midY - ry * 0.82 },
+      { x: midCenterX - rx * 0.1, y: midY + ry * 0.82 },
       { x: midCenterX + rx * 0.75, y: midY - ry * 0.44 },
       { x: midCenterX + rx * 0.76, y: midY + ry * 0.46 },
     ];
 
-    // Feed dashed connector
-    ctx.strokeStyle = isDark ? 'rgba(56,189,248,0.4)' : 'rgba(2,132,199,0.35)';
-    ctx.setLineDash([4, 4]);
-    ctx.lineWidth = 1.4;
+    // Feed hairline
+    ctx.strokeStyle = 'rgba(37, 70, 186, 0.4)';
+    ctx.setLineDash([3, 3]);
+    ctx.lineWidth = 1.2;
     ctx.beginPath();
     ctx.moveTo(tipX + 4, tipY);
     ctx.lineTo(nodes[0].x - 20, nodes[0].y);
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // Entangling arcs
+    // Entangling edges (burnt sienna / charcoal ink)
     edges.forEach(([a, b]) => {
-      const energy = reuseMode ? Math.min(1, 0.25 + Math.abs(amp[a] - amp[b]) * 0.55) : 0.08;
-      ctx.strokeStyle = isDark
-        ? `rgba(165, 180, 252, ${energy * 0.72})`
-        : `rgba(79, 70, 229, ${energy * 0.52})`;
-      ctx.lineWidth = reuseMode ? 1.2 + energy * 1.8 : 1;
+      const energy = reuseMode ? Math.min(1, 0.25 + Math.abs(amp[a] - amp[b]) * 0.65) : 0.09;
+      ctx.strokeStyle = reuseMode
+        ? `rgba(177, 74, 22, ${0.18 + energy * 0.62})`
+        : 'rgba(104, 103, 97, 0.22)';
+      ctx.lineWidth = reuseMode ? 1 + energy * 1.6 : 0.9;
       ctx.beginPath();
       ctx.moveTo(nodes[a].x, nodes[a].y);
       ctx.lineTo(nodes[b].x, nodes[b].y);
@@ -225,59 +212,65 @@ export function mountHeroCanvas(container) {
     });
 
     // Output threads
-    ctx.strokeStyle = isDark ? 'rgba(45,212,191,0.34)' : 'rgba(13,148,136,0.28)';
-    ctx.setLineDash([3, 4]);
-    ctx.lineWidth = 1.3;
+    ctx.strokeStyle = 'rgba(18, 114, 97, 0.35)';
+    ctx.setLineDash([3, 3]);
+    ctx.lineWidth = 1.1;
     [3, 4].forEach((idx) => {
       ctx.beginPath();
-      ctx.moveTo(nodes[idx].x + 18, nodes[idx].y);
+      ctx.moveTo(nodes[idx].x + 17, nodes[idx].y);
       ctx.lineTo(rightStart - 6, midY);
       ctx.stroke();
     });
     ctx.setLineDash([]);
 
-    // Qubit spheres
+    // Crisp print-engraved Bloch circles
     nodes.forEach((n, idx) => {
-      const r = idx === 0 ? 19 : 16;
-      const halo = r + 5 + Math.abs(amp[idx]) * 10;
-      const grad = ctx.createRadialGradient(n.x, n.y, 2, n.x, n.y, halo);
-      grad.addColorStop(0, idx === 0 ? (isDark ? 'rgba(56,189,248,0.32)' : 'rgba(2,132,199,0.22)') : (isDark ? 'rgba(165,180,252,0.28)' : 'rgba(79,70,229,0.18)'));
-      grad.addColorStop(1, 'transparent');
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.arc(n.x, n.y, halo, 0, Math.PI * 2);
-      ctx.fill();
+      const r = idx === 0 ? 18 : 15;
+      // Subtle active paper tint ring instead of neon halo
+      if (Math.abs(amp[idx]) > 0.25) {
+        ctx.strokeStyle = idx === 0 ? 'rgba(37, 70, 186, 0.24)' : 'rgba(177, 74, 22, 0.22)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, r + 4 + Math.abs(amp[idx]) * 5, 0, Math.PI * 2);
+        ctx.stroke();
+      }
 
-      ctx.fillStyle = isDark ? '#121c2d' : '#ffffff';
-      ctx.strokeStyle = idx === 0 ? sky : indigo;
-      ctx.lineWidth = 1.7;
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = idx === 0 ? '#2546ba' : '#1a1a1a';
+      ctx.lineWidth = 1.4;
       ctx.beginPath();
       ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
 
-      // Rotating Bloch needle inside each qubit
+      // Equator hairline inside mini sphere
+      ctx.strokeStyle = 'rgba(26, 26, 26, 0.14)';
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      ctx.ellipse(n.x, n.y, r, r * 0.3, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
       const ang = phase[idx];
       const tilt = Math.max(-1, Math.min(1, amp[idx]));
-      const nx = n.x + Math.cos(ang) * (r - 5) * 0.75;
+      const nx = n.x + Math.cos(ang) * (r - 5) * 0.72;
       const ny = n.y - tilt * (r - 4);
-      ctx.strokeStyle = idx === 0 ? sky : indigo;
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = idx === 0 ? '#2546ba' : '#b14a16';
+      ctx.lineWidth = 1.8;
       ctx.lineCap = 'round';
       ctx.beginPath();
       ctx.moveTo(n.x, n.y);
       ctx.lineTo(nx, ny);
       ctx.stroke();
-      ctx.fillStyle = idx === 0 ? sky : indigo;
+      ctx.fillStyle = idx === 0 ? '#2546ba' : '#b14a16';
       ctx.beginPath();
-      ctx.arc(nx, ny, 2.5, 0, Math.PI * 2);
+      ctx.arc(nx, ny, 2.3, 0, Math.PI * 2);
       ctx.fill();
     });
 
-    // 3. Target (soft dashed) vs Readout (smooth teal)
-    ctx.strokeStyle = isDark ? 'rgba(232, 240, 248, 0.42)' : 'rgba(19, 42, 66, 0.35)';
-    ctx.setLineDash([4, 4]);
-    ctx.lineWidth = 1.6;
+    // 3. Target (stone dashed) vs Readout (pine or crimson)
+    ctx.strokeStyle = '#8b8a82';
+    ctx.setLineDash([4, 3]);
+    ctx.lineWidth = 1.4;
     ctx.beginPath();
     targetHist.forEach((v, i) => {
       const x = rightStart + (i / (LEN - 1)) * rightW;
@@ -287,8 +280,8 @@ export function mountHeroCanvas(container) {
     ctx.stroke();
     ctx.setLineDash([]);
 
-    ctx.strokeStyle = reuseMode ? teal : (isDark ? '#fb7185' : '#e11d48');
-    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = reuseMode ? '#127261' : '#a82020';
+    ctx.lineWidth = 2.2;
     ctx.beginPath();
     predHist.forEach((v, i) => {
       const x = rightStart + (i / (LEN - 1)) * rightW;

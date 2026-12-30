@@ -1,5 +1,5 @@
 /**
- * QRC — Calm, Focused Spaced-Repetition Review View
+ * Review View — Quiet Spaced-Repetition Index Deck
  */
 
 import { CHAPTERS } from '../data/chapters.js';
@@ -16,7 +16,7 @@ import {
 
 export function renderReviewView(root) {
   let activeCh = 'all';
-  let activeTab = 'due'; // due | all | mastered
+  let activeTab = 'due';
   let queue = null;
   let qIdx = 0;
   let revealed = false;
@@ -64,18 +64,18 @@ export function renderReviewView(root) {
       const s4 = computeNextSchedule(st, 4);
 
       root.innerHTML = `
-        <div class="essay-shell" style="padding-top:2.5rem">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem">
-            <button class="btn btn-ghost btn-sm" id="r-exit">← Back to deck</button>
-            <span class="mono" style="font-size:0.8rem;color:var(--text-muted)">${qIdx + 1} / ${queue.length}</span>
+        <div class="essay-shell" style="padding-top:38px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+            <button class="btn-link" id="r-exit">← Back to deck</button>
+            <span class="mono" style="font-size:12.5px;color:var(--ink-muted)">${qIdx + 1} / ${queue.length}</span>
           </div>
 
-          <div class="review-card-box" style="margin:0;padding:1.85rem">
+          <div class="review-card-box" style="margin:0;padding:26px">
             <div class="review-top">
               <span class="review-label">Part ${ch?.number} · ${ch?.title}</span>
-              <span style="font-size:0.75rem;color:var(--text-muted)">${revealed ? 'Keys 1–4' : 'Space to reveal'}</span>
+              <span style="font-family:var(--font-sans);font-size:12px;color:var(--ink-muted)">${revealed ? 'Keys 1–4' : 'Space to reveal'}</span>
             </div>
-            <div class="review-q" style="font-size:1.3rem">${formatRichText(card.q)}</div>
+            <div class="review-q" style="font-size:22px">${formatRichText(card.q)}</div>
 
             ${
               !revealed
@@ -86,7 +86,7 @@ export function renderReviewView(root) {
                 ${
                   showExp
                     ? `<div class="review-exp">${formatRichText(card.exp)}</div>`
-                    : `<button class="btn btn-ghost btn-sm" style="margin-top:0.5rem;padding-left:0" id="r-exp">+ More detail</button>`
+                    : `<button class="btn-link" style="margin-top:8px;font-size:13px" id="r-exp">More detail</button>`
                 }
               </div>
               <div class="rate-row">
@@ -123,62 +123,64 @@ export function renderReviewView(root) {
 
     root.innerHTML = `
       <div class="essay-shell" style="max-width:740px">
-        <div class="essay-kicker">Spaced Repetition</div>
+        <div class="essay-kicker"><strong>Spaced Repetition</strong></div>
         <h1 class="essay-title">Review cards</h1>
-        <p class="essay-lead" style="margin-bottom:1.4rem">
+        <p class="essay-lead" style="font-size:18px;margin-bottom:22px">
           ${sum.due} due now · ${sum.unlocked} of ${sum.total} unlocked · ${sum.mastered} mastered · ${sum.reviewedToday} reviewed today
         </p>
 
-        <div class="hero-cta-row" style="margin-bottom:2rem">
+        <div class="hero-cta-row" style="margin-bottom:32px">
           ${
             dueCards.length > 0
               ? `<button class="btn btn-primary" id="btn-start">Start review (${dueCards.length})</button>`
               : `<button class="btn btn-primary" id="btn-practice">Practice 10 cards</button>`
           }
           ${sum.unlocked === 0 ? `<button class="btn btn-secondary" id="btn-unlock-p1">Unlock Part 1 cards</button>` : ''}
-          <a href="#/quantum-primer" class="btn btn-ghost">Back to reading</a>
-          ${sum.unlocked > 0 ? `<button class="btn btn-ghost btn-sm" id="btn-reset" style="margin-left:auto">Reset</button>` : ''}
+          <a href="#/quantum-primer" class="btn-link">Back to reading</a>
+          ${sum.unlocked > 0 ? `<button class="btn-link" id="btn-reset" style="margin-left:auto;color:var(--ink-muted)">Reset progress</button>` : ''}
         </div>
 
-        <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.85rem">
-          <button class="chip ${activeTab === 'due' ? 'active' : ''}" data-tab="due">Due (${sum.due})</button>
-          <button class="chip ${activeTab === 'all' ? 'active' : ''}" data-tab="all">All (${sum.total})</button>
-          <button class="chip ${activeTab === 'mastered' ? 'active' : ''}" data-tab="mastered">Mastered (${sum.mastered})</button>
+        <div class="tab-line" style="margin-bottom:14px">
+          <button class="tab-item ${activeTab === 'due' ? 'active' : ''}" data-tab="due">Due (${sum.due})</button>
+          <button class="tab-item ${activeTab === 'all' ? 'active' : ''}" data-tab="all">All (${sum.total})</button>
+          <button class="tab-item ${activeTab === 'mastered' ? 'active' : ''}" data-tab="mastered">Mastered (${sum.mastered})</button>
         </div>
 
-        <div style="display:flex;flex-wrap:wrap;gap:0.35rem;margin-bottom:1.6rem">
-          <button class="chip ${activeCh === 'all' ? 'active' : ''}" data-ch="all">All parts</button>
-          ${CHAPTERS.map((c) => `<button class="chip ${activeCh === c.slug ? 'active' : ''}" data-ch="${c.slug}">${c.number} · ${c.title.split(' ')[0]}</button>`).join('')}
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px">
+          <button class="btn-quiet" style="${activeCh === 'all' ? 'background:var(--ink);color:#fff;border-color:var(--ink)' : ''}" data-ch="all">All parts</button>
+          ${CHAPTERS.map((c) => `<button class="btn-quiet" style="${activeCh === c.slug ? 'background:var(--ink);color:#fff;border-color:var(--ink)' : ''}" data-ch="${c.slug}">${c.number} · ${c.title.split(' ')[0]}</button>`).join('')}
         </div>
 
         ${
           visible.length === 0
             ? `
-          <div class="review-card-box" style="text-align:center;margin-top:0">
-            <p style="margin:0 0 1rem;color:var(--text-secondary)">
-              ${sum.unlocked === 0 ? 'Cards unlock automatically as you read chapters—or browse all 70 cards right now.' : 'You are all caught up on this filter.'}
+          <div class="review-card-box" style="margin-top:0">
+            <p style="margin:0 0 14px;font-family:var(--font-sans);font-size:14.5px;color:var(--ink-soft)">
+              ${sum.unlocked === 0 ? 'Cards unlock as you read each chapter—or browse the full 70-card deck right now.' : 'You are caught up on this filter.'}
             </p>
             <button class="btn btn-secondary btn-sm" id="btn-view-all">Browse all 70 cards</button>
           </div>
         `
-            : visible
+            : `<div style="border-top:1px solid var(--rule)">
+              ${visible
                 .map((c) => {
                   const ch = CHAPTERS.find((x) => x.slug === c.chapter);
                   return `
                 <div class="deck-item">
                   <div style="flex:1;min-width:0">
-                    <div style="font-size:0.74rem;color:var(--text-muted);margin-bottom:0.2rem">Part ${ch?.number} · ${ch?.title}</div>
-                    <div style="font-family:var(--font-serif);font-size:1.05rem;color:var(--text-primary);margin-bottom:0.3rem">${formatRichText(c.q)}</div>
-                    <details style="font-size:0.85rem;color:var(--text-secondary)">
-                      <summary style="cursor:pointer;color:var(--accent);font-weight:500">Show answer</summary>
-                      <div style="margin-top:0.45rem">${formatRichText(c.core)}</div>
+                    <div style="font-family:var(--font-sans);font-size:12px;color:var(--ink-muted);margin-bottom:4px">Part ${ch?.number} · ${ch?.title}</div>
+                    <div style="font-family:var(--font-serif);font-size:18px;color:var(--ink);margin-bottom:6px">${formatRichText(c.q)}</div>
+                    <details class="deeper-box" style="margin:0">
+                      <summary style="font-size:13px">Show answer</summary>
+                      <div class="deeper-body" style="padding-top:6px"><p>${formatRichText(c.core)}</p></div>
                     </details>
                   </div>
-                  <button class="btn btn-ghost btn-sm" data-one="${c.id}">Study</button>
+                  <button class="btn-quiet" data-one="${c.id}">Study</button>
                 </div>
               `;
                 })
-                .join('')
+                .join('')}
+            </div>`
         }
       </div>
     `;

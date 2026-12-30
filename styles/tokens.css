@@ -1,102 +1,51 @@
 /* ==========================================================================
-   QRC — Calm Modern Editorial Tokens
-   Inspired by serene technical books: airy cool-paper light theme
-   with refined slate-navy typography and gentle quantum-blue accents.
+   Quantum Reservoir Computing — Warm Print Editorial Tokens
+   Pure white paper, charcoal ink, hairline stone rules, and restrained
+   archival accents (burnt sienna, cobalt, botanical pine, ochre).
+   Zero drop shadows, zero rounded SaaS chrome.
    ========================================================================== */
 
 :root {
+  color-scheme: only light;
+
   --font-serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-math: "STIX Two Math", "Cambria Math", "Times New Roman", Georgia, serif;
-  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
+  --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --nav-height: 60px;
+  /* Surfaces & Hairlines */
+  --paper: #ffffff;
+  --paper-warm: #f7f6f2;
+  --paper-tint: #f1efe9;
+  --rule: #e3e2dc;
+  --rule-strong: #c8c6be;
+
+  /* Ink */
+  --ink: #1a1a1a;
+  --ink-soft: #3a3a37;
+  --ink-muted: #686761;
+
+  /* Scientific Print Accents */
+  --sienna: #b14a16;
+  --sienna-hover: #8f390e;
+  --sienna-tint: #fbf2ec;
+
+  --cobalt: #2546ba;
+  --cobalt-tint: #eef2fc;
+
+  --pine: #127261;
+  --pine-tint: #ecf7f4;
+
+  --ochre: #8c5a00;
+  --ochre-tint: #fdf6e4;
+
+  --crimson: #a82020;
+  --crimson-tint: #fceeee;
+
+  /* Layout metrics */
   --reading-max: 680px;
-  --wide-max: 920px;
-
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
-  --radius-full: 9999px;
-
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-
-  /* Light Theme — Calm Cool Editorial Paper (harmonized with original site) */
-  --bg-page: #f7fafd;
-  --bg-surface: #ffffff;
-  --bg-subtle: #eff5fb;
-  --bg-glass: rgba(247, 250, 253, 0.86);
-
-  --border-subtle: rgba(28, 79, 125, 0.11);
-  --border-default: rgba(28, 79, 125, 0.2);
-
-  --text-primary: #132a42;
-  --text-secondary: #435c75;
-  --text-muted: #6c849c;
-
-  --accent: #2563a6;
-  --accent-hover: #1b4f8a;
-  --accent-soft: rgba(37, 99, 166, 0.08);
-  --accent-border: rgba(37, 99, 166, 0.26);
-
-  --sky: #0284c7;
-  --sky-soft: rgba(2, 132, 199, 0.1);
-  --teal: #0d9488;
-  --teal-soft: rgba(13, 148, 136, 0.1);
-  --indigo: #6366f1;
-  --indigo-soft: rgba(99, 102, 241, 0.1);
-  --amber: #d97706;
-  --amber-soft: rgba(217, 119, 6, 0.1);
-  --rose: #e11d48;
-  --rose-soft: rgba(225, 29, 72, 0.09);
-
-  --shadow-soft: 0 2px 14px rgba(19, 42, 66, 0.045);
-  --shadow-card: 0 8px 28px rgba(19, 42, 66, 0.065);
-
-  --canvas-bg: #f1f7fd;
-  --canvas-grid: rgba(37, 99, 166, 0.07);
-  --svg-bg: #f3f8fd;
-  --svg-node: #ffffff;
-  --svg-stroke: rgba(28, 79, 125, 0.28);
-}
-
-[data-theme="dark"] {
-  --bg-page: #0c131f;
-  --bg-surface: #121c2d;
-  --bg-subtle: #172438;
-  --bg-glass: rgba(12, 19, 31, 0.86);
-
-  --border-subtle: rgba(148, 184, 218, 0.13);
-  --border-default: rgba(148, 184, 218, 0.24);
-
-  --text-primary: #e8f0f8;
-  --text-secondary: #9fb4ca;
-  --text-muted: #6e86a0;
-
-  --accent: #60a5fa;
-  --accent-hover: #93c5fd;
-  --accent-soft: rgba(96, 165, 250, 0.13);
-  --accent-border: rgba(96, 165, 250, 0.34);
-
-  --sky: #38bdf8;
-  --sky-soft: rgba(56, 189, 248, 0.13);
-  --teal: #2dd4bf;
-  --teal-soft: rgba(45, 212, 191, 0.13);
-  --indigo: #a5b4fc;
-  --indigo-soft: rgba(165, 180, 252, 0.13);
-  --amber: #fbbf24;
-  --amber-soft: rgba(251, 191, 36, 0.13);
-  --rose: #fb7185;
-  --rose-soft: rgba(251, 113, 133, 0.13);
-
-  --shadow-soft: 0 4px 18px rgba(0, 0, 0, 0.26);
-  --shadow-card: 0 12px 34px rgba(0, 0, 0, 0.36);
-
-  --canvas-bg: #0f1828;
-  --canvas-grid: rgba(148, 184, 218, 0.08);
-  --svg-bg: #0f1828;
-  --svg-node: #162235;
-  --svg-stroke: rgba(148, 184, 218, 0.28);
+  --wide-max: 900px;
+  --nav-height: 58px;
 }
 
 *, *::before, *::after {
@@ -105,32 +54,35 @@
 
 html {
   scroll-behavior: smooth;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
 }
 
 body {
   margin: 0;
-  font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.65;
-  color: var(--text-primary);
-  background: var(--bg-page);
-  transition: background-color 220ms var(--ease), color 220ms var(--ease);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 19px;
+  line-height: 1.58;
   overflow-x: hidden;
 }
 
 a {
-  color: var(--accent);
-  text-decoration: none;
-  transition: color 150ms ease;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 150ms ease, text-decoration-color 150ms ease;
 }
 a:hover {
-  color: var(--accent-hover);
+  color: var(--sienna);
+  text-decoration-color: var(--sienna);
 }
 
 button, input {
-  font-family: inherit;
+  font-family: var(--font-sans);
 }
 button {
   cursor: pointer;
@@ -139,10 +91,11 @@ button {
 h1, h2, h3, h4 {
   font-family: var(--font-serif);
   font-weight: 500;
-  color: var(--text-primary);
-  letter-spacing: -0.02em;
-  line-height: 1.18;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+  line-height: 1.15;
   margin: 0;
+  text-wrap: pretty;
 }
 
 .mono {
@@ -152,7 +105,7 @@ h1, h2, h3, h4 {
   font-variant-numeric: tabular-nums;
 }
 
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+:where(a, button, summary, input):focus-visible {
+  outline: 2px solid var(--sienna);
+  outline-offset: 3px;
 }

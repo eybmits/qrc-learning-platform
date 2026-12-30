@@ -1,21 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QRC Lab — Interactive Quantum Reservoir Computing</title>
-  <meta name="description" content="An interactive, modern technical book and physics lab for learning Quantum Reservoir Computing, from qubit dynamics to physical hardware and measurement readouts." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1120'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Cellipse cx='32' cy='32' rx='20' ry='7.5' fill='none' stroke='%2338bdf8' stroke-opacity='.55' stroke-width='2'/%3E%3Cline x1='32' y1='32' x2='44' y2='18' stroke='%23f8fafc' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='18' r='3.8' fill='%2322d3ee'/%3E%3Ccircle cx='32' cy='32' r='2.5' fill='%23f8fafc'/%3E%3C/svg%3E" />
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem('qrc-lab-theme');
-        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var theme = saved || (prefersDark ? 'dark' : 'light');
-        document.documentElement.setAttribute('data-theme', theme);
-      } catch (e) {}
-    })();
-  </script>
+  <title>Quantum Reservoir Computing</title>
+  <meta name="description" content="A five-part interactive book on quantum reservoir computing, with live physics figures and spaced repetition." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%231a1a1a' stroke-width='3'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='8' fill='none' stroke='%23b14a16' stroke-opacity='.55' stroke-width='2'/%3E%3Cline x1='32' y1='32' x2='45' y2='17' stroke='%23b14a16' stroke-width='3.2' stroke-linecap='round'/%3E%3Ccircle cx='45' cy='17' r='3.5' fill='%23b14a16'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles/tokens.css" />
   <link rel="stylesheet" href="./styles/layout.css" />
   <link rel="stylesheet" href="./styles/components.css" />
@@ -24,9 +17,9 @@
   <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <div id="app" class="app-shell">
     <noscript>
-      <div style="max-width: 680px; margin: 4rem auto; padding: 2rem; font-family: system-ui, sans-serif;">
-        <h1>QRC Lab — Quantum Reservoir Computing</h1>
-        <p>Please enable JavaScript to run the interactive quantum simulators, spaced-repetition flashcards, and mathematical renderer.</p>
+      <div style="max-width: 660px; margin: 4rem auto; padding: 2rem; font-family: Georgia, serif;">
+        <h1>Quantum Reservoir Computing</h1>
+        <p>Please enable JavaScript to interact with the live physics figures and spaced-repetition cards.</p>
       </div>
     </noscript>
   </div>
